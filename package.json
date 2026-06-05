@@ -1,0 +1,58 @@
+{
+  "name": "@linkskipper/sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript client for the Link Skipper link-resolving API.",
+  "author": "Link Skipper",
+  "license": "MIT",
+  "homepage": "https://linkskipper.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/linkskipper/sdk-js"
+  },
+  "bugs": {
+    "url": "https://github.com/linkskipper/sdk-js/issues"
+  },
+  "keywords": [
+    "linkskipper",
+    "link-resolver",
+    "url-shortener",
+    "api-client",
+    "sdk"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

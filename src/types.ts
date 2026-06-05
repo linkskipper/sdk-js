@@ -86,6 +86,23 @@ export interface ProblemDetails {
   retryAfter?: number | null;
 }
 
+export type WebhookEventName = "resolve.done" | "resolve.failed";
+
+export interface WebhookPayload {
+  event: WebhookEventName;
+  created_at: string;
+  job_id: string;
+  status: JobStatus;
+  target_url: string | null;
+  provider: string | null;
+  tier: ProviderTier | null;
+  error: string | null;
+  credits_charged: number;
+  balance: number | null;
+}
+
+export type WebhookEvent = WebhookPayload;
+
 export interface ResolveOptions {
   idempotencyKey?: string;
 }

@@ -6,6 +6,12 @@ The TypeScript and PHP SDKs are released in lockstep (same version = same featur
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-06-05
+### Added
+- `verifyWebhook` signature-verification helper: parses `X-LinkSkipper-Signature`, timing-safely
+  compares the HMAC-SHA256 digest, enforces a timestamp tolerance, and returns the typed
+  `WebhookEvent`.
+
 ## [0.1.0] - 2026-06-05
 ### Added
 - Initial release: `resolve`, `resolveAndWait` (resolve + poll to a terminal state), `getJob`,

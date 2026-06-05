@@ -16,8 +16,10 @@ export {
   ResolveFailedError,
   TimeoutError,
   UnsupportedLinkError,
+  WebhookVerificationError,
   apiErrorFrom,
 } from "./errors.js";
+export { verifyWebhook } from "./webhook.js";
 export { ERROR_CODES } from "./types.js";
 export type {
   Account,
@@ -35,4 +37,7 @@ export type {
   ResolveStatus,
   ResolvedLink,
   RetryConfig,
+  WebhookEvent,
+  WebhookEventName,
+  WebhookPayload,
 } from "./types.js";

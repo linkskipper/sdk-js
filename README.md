@@ -140,6 +140,35 @@ try {
 }
 ```
 
+## Webhooks
+
+Pass `webhook_url` on a resolve and Link Skipper POSTs the result to your endpoint, signed with `X-LinkSkipper-Signature: t=<unixSeconds>,v1=<hmacSha256>`. Verify every delivery against your key's webhook secret with `verifyWebhook`, which checks the HMAC in constant time, enforces a freshness window (default 300s), and returns the typed `WebhookEvent`. Pass the **raw** request body string — not a re-serialized object.
+
+```ts
+import { verifyWebhook, WebhookVerificationError } from "@linkskipper/sdk";
+
+app.post("/webhooks/linkskipper", express.raw({ type: "application/json" }), (req, res) => {
+  try {
+    const event = verifyWebhook(
+      req.body.toString("utf8"),
+      req.header("X-LinkSkipper-Signature")!,
+      process.env.LINKSKIPPER_WEBHOOK_SECRET!,
+    );
+
+    if (event.event === "resolve.done") {
+      console.log(`Job ${event.job_id} -> ${event.target_url}`);
+    }
+    res.sendStatus(204);
+  } catch (error) {
+    if (error instanceof WebhookVerificationError) {
+      res.sendStatus(400);
+    } else {
+      throw error;
+    }
+  }
+});
+```
+
 ## Retries
 
 Network errors, `5xx`, and `429` are retried with bounded exponential backoff. A `Retry-After` header is always honored. Other `4xx` responses are never retried.

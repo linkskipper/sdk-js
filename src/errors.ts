@@ -137,3 +137,11 @@ export class NetworkError extends LinkSkipperError {
     this.cause = cause;
   }
 }
+
+export class WebhookVerificationError extends LinkSkipperError {
+  override readonly name = "WebhookVerificationError";
+
+  constructor(message: string) {
+    super(message);
+  }
+}

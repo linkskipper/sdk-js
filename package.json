@@ -1,6 +1,6 @@
 {
   "name": "@linkskipper/sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Official TypeScript client for the Link Skipper link-resolving API.",
   "author": "Link Skipper",
   "license": "MIT",

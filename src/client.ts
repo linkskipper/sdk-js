@@ -13,7 +13,7 @@ import type {
   RetryConfig,
 } from "./types.js";
 
-const DEFAULT_BASE_URL = "https://linkskipper.app";
+const DEFAULT_BASE_URL = "https://api.linkskipper.app";
 const DEFAULT_TIMEOUT_MS = 30_000;
 const DEFAULT_POLL_INTERVAL_MS = 2_000;
 const DEFAULT_MAX_WAIT_MS = 120_000;

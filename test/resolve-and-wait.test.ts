@@ -58,7 +58,7 @@ describe("resolveAndWait", () => {
     expect(link.balance).toBe(4);
     expect(link.cached).toBe(false);
     expect(calls).toHaveLength(3);
-    expect(calls[1]?.url).toBe(`https://linkskipper.app/v1/jobs/${JOB_ID}`);
+    expect(calls[1]?.url).toBe(`https://api.linkskipper.app/v1/jobs/${JOB_ID}`);
     expect(calls[1]?.method).toBe("GET");
   });
 

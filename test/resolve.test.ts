@@ -32,7 +32,7 @@ describe("resolve", () => {
     expect(result.cached).toBe(true);
     expect(result.balance).toBe(99);
     expect(calls[0]?.method).toBe("POST");
-    expect(calls[0]?.url).toBe("https://linkskipper.app/v1/resolve");
+    expect(calls[0]?.url).toBe("https://api.linkskipper.app/v1/resolve");
     expect(calls[0]?.headers.get("authorization")).toBe("Bearer sk_test");
     expect(calls[0]?.body).toEqual({ url: "https://exe.io/abc" });
   });
@@ -108,7 +108,7 @@ describe("account and providers", () => {
     expect(account.subscriptionUntil).toBe("2026-12-31T00:00:00.000Z");
     expect(account.providers[0]).toEqual({ provider: "exe", label: "exe.io", tier: "premium" });
     expect(calls[0]?.method).toBe("GET");
-    expect(calls[0]?.url).toBe("https://linkskipper.app/v1/account");
+    expect(calls[0]?.url).toBe("https://api.linkskipper.app/v1/account");
   });
 
   it("maps the providers payload", async () => {
